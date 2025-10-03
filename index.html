@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dead Silence - Terror Cinematográfico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.15s ease;
+        }
+
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+            animation: fogMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fogMove {
+            0%, 100% { 
+                transform: translateX(0) scale(1);
+                opacity: 0.3;
+            }
+            25% { 
+                transform: translateX(20px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateX(-10px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% { 
+                transform: translateX(15px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 4rem;
+            color: #ff4444;
+            text-shadow: 
+                0 0 10px #ff4444,
+                0 0 20px #ff4444,
+                0 0 30px #ff4444,
+                0 0 40px #ff4444;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px #ff4444,
+                    0 0 20px #ff4444,
+                    0 0 30px #ff4444,
+                    0 0 40px #ff4444;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #ff4444,
+                    0 0 30px #ff4444,
+                    0 0 40px #ff4444,
+                    0 0 50px #ff4444,
+                    0 0 60px #ff4444;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ccc;
+            font-style: italic;
+        }
+
+        .movie-poster {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .puppet-icon {
+            font-size: 8rem;
+            display: block;
+            margin-bottom: 20px;
+            animation: puppetMove 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 68, 68, 0.5));
+        }
+
+        @keyframes puppetMove {
+            0%, 100% { 
+                transform: rotate(0deg) scale(1);
+            }
+            15% { 
+                transform: rotate(-5deg) scale(1.1);
+            }
+            30% { 
+                transform: rotate(3deg) scale(1.05);
+            }
+            45% { 
+                transform: rotate(-2deg) scale(1.08);
+            }
+            60% { 
+                transform: rotate(4deg) scale(1.03);
+            }
+            75% { 
+                transform: rotate(-1deg) scale(1.06);
+            }
+        }
+
+        .warning-text {
+            font-family: 'Creepster', cursive;
+            font-size: 1.2rem;
+            color: #ff4444;
+            margin-top: 10px;
+            animation: whisper 4s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes whisper {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #444;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #ff4444;
+            box-shadow: 
+                0 10px 30px rgba(255, 68, 68, 0.3),
+                0 0 20px rgba(255, 68, 68, 0.2);
+        }
+
+        .info-card h3 {
+            color: #ff4444;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            color: #ccc;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .synopsis {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #ff4444;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .synopsis h3 {
+            color: #ff4444;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .synopsis p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        @keyframes rulePulse {
+            0%, 100% {
+                border-color: #ff4444;
+                box-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+            }
+            50% {
+                border-color: #ff6666;
+                box-shadow: 0 0 20px rgba(255, 68, 68, 0.6);
+            }
+        }
+
+        .curiosities {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px dashed #666;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .curiosities h4 {
+            color: #ff4444;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: #adacac;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: #ff4444;
+            font-size: 1.2rem;
+        }
+
+        .director-note {
+            background: rgba(150, 75, 0, 0.2);
+            border: 2px solid #8B4513;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .director-note h4 {
+            color: #DEB887;
+            margin-bottom: 10px;
+        }
+
+        .director-note p {
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+
+            .puppet-icon {
+                font-size: 6rem;
+            }
+
+            .warning-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fog"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">DEAD SILENCE</h1>
+            <p class="subtitle">Silencio desde el mal (2007)</p>
+        </header>
+
+        <div class="movie-poster">
+            <span class="puppet-icon">🎭</span>
+            <div class="warning-text">"Beware the stare of Mary Shaw"</div>
+        </div>
+
+        <div class="synopsis">
+            <h3>🎬 Sinopsis</h3>
+            <p>
+                Cuando Jamie Ashen regresa a su pueblo natal de Ravens Fair para investigar la brutal muerte de su esposa, se ve envuelto en la leyenda de Mary Shaw, una ventrilocua que fue asesinada décadas atrás. Según la leyenda local, Mary Shaw ha regresado para vengarse, y si la ves... no debes gritar. Porque si lo haces, ella te arrancará la lengua y morirás en un silencio terrorífico.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📽️ Información Técnica</h3>
+                <p><strong>Director:</strong> James Wan</p>
+                <p><strong>Año:</strong> 2007</p>
+                <p><strong>Duración:</strong> 89 minutos</p>
+                <p><strong>Género:</strong> Terror sobrenatural</p>
+                <p><strong>Clasificación:</strong> R</p>
+                <div class="rating">
+                    <strong>Calificación:</strong>
+                    <span class="stars">★★★☆☆</span>
+                    <span>6.1/10 IMDb</span>
+                </div>
+                <div class="director-note">
+                    <h4>🎬 Nota del Director</h4>
+                    <p>James Wan dirigió esta película entre Saw y The Conjuring, explorando el terror de los muñecos ventrílocuos</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🎭 Reparto Principal</h3>
+                <ul>
+                    <li><strong>Ryan Kwanten</strong> - Jamie Ashen</li>
+                    <li><strong>Amber Valletta</strong> - Ella Ashen</li>
+                    <li><strong>Donnie Wahlberg</strong> - Detective Jim Lipton</li>
+                    <li><strong>Bob Gunton</strong> - Edward Ashen</li>
+                    <li><strong>Laura Regan</strong> - Lisa Ashen</li>
+                    <li><strong>Judith Roberts</strong> - Mary Shaw</li>
+                </ul>
+            </div>
+
+            <div class="info-card full-width">
+                <h3>🔍 La Leyenda de Mary Shaw</h3>
+                <p>
+                    Mary Shaw fue una famosa ventrílocua en los años 1940 en el pueblo ficticio de Ravens Fair. Después de ser acusada del asesinato de un niño que la interrumpió durante una actuación, fue brutalmente asesinada por los habitantes del pueblo. Antes de morir, juró venganza y regresó como un espíritu vengativo que caza a los descendientes de aquellos que la mataron.
+                </p>
+                <p>
+                    <strong>Sus muñecos:</strong> Mary Shaw tenía 101 muñecos ventrílocuos, y según la leyenda, necesita completar su colección para encontrar paz... pero su idea de "completar" involucra convertir a los humanos en sus muñecos.
+                </p>
+            </div>
+        </div>
+
+        <div class="curiosities">
+            <h4>🎃 Datos Curiosos</h4>
+            <p>
+                • James Wan escribió el guión pensando en crear "la película de muñecos más aterradora jamás hecha"<br>
+                • La película presenta uno de los twist endings más controversiales del cine de terror<br>
+                • El maquillaje de Mary Shaw requería 6 horas de aplicación diarias<br>
+                • Los 101 muñecos ventrílocuos fueron creados específicamente para la película<br>
+                • Ryan Kwanten más tarde se haría famoso en True Blood como Jason Stackhouse<br>
+                • La regla "no grites o morirás" se basa en juegos infantiles reales sobre no hacer ruido
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p>🎃 Halloween <script>document.write(new Date().getFullYear())</script>. Biblioteca y área académica. 🎃</p>
+            <p>Recuerda: si ves a Mary Shaw... guarda silencio 🤫</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.title').addEventListener('click', () => {
+                const title = document.querySelector('.title');
+                title.style.animation = 'none';
+                setTimeout(() => {
+                    title.style.animation = 'glow 2s ease-in-out infinite alternate';
+                }, 100);
+            });
+
+            document.querySelectorAll('.info-card').forEach(card => {
+                card.addEventListener('touchstart', () => {
+                    card.style.transform = 'translateY(-3px) scale(1.01)';
+                    card.style.borderColor = '#ff4444';
+                });
+                
+                card.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(0) scale(1)';
+                        card.style.borderColor = '#444';
+                    }, 150);
+                });
+            });
+
+            const puppetIcon = document.querySelector('.puppet-icon');
+            setInterval(() => {
+                if (Math.random() > 0.92) {
+                    puppetIcon.style.opacity = '0.2';
+                    puppetIcon.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        puppetIcon.style.opacity = '1';
+                        puppetIcon.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            }, 2500);
+
+            const warningText = document.querySelector('.warning-text');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    warningText.style.color = '#ff0000';
+                    warningText.style.textShadow = '0 0 20px #ff0000';
+                    setTimeout(() => {
+                        warningText.style.color = '#ff4444';
+                        warningText.style.textShadow = 'none';
+                    }, 500);
+                }
+            }, 4000);
+
+            document.addEventListener('click', () => {
+                const body = document.body;
+                body.style.background = 'linear-gradient(135deg, #1a0000 0%, #2a0000 50%, #0a0000 100%)';
+                setTimeout(() => {
+                    body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
